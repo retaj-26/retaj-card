@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retaj Portfolio</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;700&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Cairo", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #000000, #0a0a0a, #101010, #0f1b0f);
+    background-size: 400% 400%;
+    animation: galaxy 12s infinite alternate ease-in-out;
+    overflow: hidden;
+  }
+
+  @keyframes galaxy {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  .card {
+    width: 350px;
+    padding: 75px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0b3d0b, #0f5f0f, #2fa83a);
+    border: 1px solid rgba(0, 255, 0, 0.25);
+    box-shadow: 0 0 25px rgba(0,255,0,0.25);
+    text-align: center;
+    transition: transform 0.15s ease-out;
+  }
+
+  .profile {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.4);
+    object-fit: cover;
+  }
+
+  h1 {
+    font-size: 25px;
+    color: #eaffea;
+    margin: 15px 0 5px;
+  }
+
+  h2 {
+    font-size: 15px;
+    color: #c4ffc4;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .socials a {
+    color: #eaffea;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+
+  .socials a:hover {
+    transform: scale(1.2);
+    color: #b2ffb2;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  
+  <!-- صورة البروفايل -->
+  <img class="profile" src="rej7_.jpg" alt="Profile">
+
+  <!-- اسمك -->
+  <h1>Retaj Alharbi</h1>
+
+  <!-- تخصصك -->
+  <h2>Cybersecurity & Network systems Student</h2>
+
+  <!-- حساباتك -->
+  <div class="socials">
+    <a href="https://x.com/rej7_" target="_blank">X</a>
+    <a href="https://github.com/retaj-26/" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/retaj-alharbi-153057319/" target="_blank">LinkedIn</a>
+    <a href="https://www.youtube.com/@engRej" target="_blank">YouTube</a>
+  </div>
+
+</div>
+
+<script>
+  // تأثير الميل / البارالاكس
+  const card = document.getElementById("card");
+
+  document.addEventListener("mousemove", (e) => {
+      const x = (window.innerWidth / 2 - e.clientX) / 20;
+      const y = (window.innerHeight / 2 - e.clientY) / 20;
+      card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+  });
+  
+</script>
+
+<script>
+  // دعم اللمس للبارالاكس
+  document.addEventListener("touchmove", (e) => {
+      const touch = e.touches[0];
+      const x = (window.innerWidth / 2 - touch.clientX) / 20;
+      const y = (window.innerHeight / 2 - touch.clientY) / 20;
+      card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+  });
+</script>
+<script>
+  // تأثير الجيروسكوب (ميل الجهاز)
+  window.addEventListener("deviceorientation", (e) => {
+      const x = e.gamma / 4; // ميل يمين ويسار
+      const y = e.beta / 6;  // ميل أمام وخلف
+      card.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+</script>
+
+</body>
+</html>
